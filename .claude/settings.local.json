@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat c:/Users/Arthur/Documents/sistemas/sistema-advogados/node_modules/next/dist/docs/01-app/02-guides/01-migrating/*.md)"
+    ]
+  }
+}

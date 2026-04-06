@@ -25,17 +25,6 @@ advogado, estagiário, administrativo) e trilha de auditoria completa.
 | **Auditoria** | Log imutável de toda ação relevante no sistema |
 | **Dashboard** | KPIs: processos ativos, prazos vencendo, receita do mês, tarefas pendentes |
 
-### Stack tecnológico
-
-- **Backend**: Node.js · Fastify · Prisma ORM · PostgreSQL
-- **Frontend**: React · Vite · TypeScript · Tailwind CSS · shadcn/ui
-- **Auth**: JWT (access token curto) + Refresh token rotativo
-- **Storage**: S3-compatible (MinIO self-hosted ou AWS S3) para documentos
-- **E-mail**: SMTP (nodemailer) para notificações de prazo
-- **Documentação API**: Swagger + Scalar
-
----
-
 ## 2. Schema do Banco de Dados
 
 > Banco de dados: **PostgreSQL**
