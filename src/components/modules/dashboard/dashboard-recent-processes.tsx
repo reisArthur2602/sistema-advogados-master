@@ -1,29 +1,18 @@
 import { FolderOpen, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { getDashboardRecentProcesses } from '@/actions/get-dashboard-recent-processes';
 
-export type RecentProcess = {
-    id: string;
-    internalCode: string;
-    title: string;
-    clientName: string;
-    status: 'Ativo' | 'Suspenso' | 'Arquivado' | 'Encerrado';
-    court?: string | null;
-    updatedAt: string;
-};
+type ProcessStatus = 'Ativo' | 'Suspenso' | 'Arquivado' | 'Encerrado';
 
-type Props = {
-    processes: RecentProcess[];
-};
-
-const statusStyle: Record<RecentProcess['status'], string> = {
+const statusStyle: Record<ProcessStatus, string> = {
     Ativo: 'bg-green-500/10 text-green-700',
     Suspenso: 'bg-amber-500/10 text-amber-700',
     Arquivado: 'bg-muted text-muted-foreground',
     Encerrado: 'bg-destructive/10 text-destructive',
 };
 
-const statusLabel: Record<RecentProcess['status'], string> = {
+const statusLabel: Record<ProcessStatus, string> = {
     Ativo: 'Ativo',
     Suspenso: 'Suspenso',
     Arquivado: 'Arquivado',
@@ -40,7 +29,9 @@ function timeAgo(iso: string) {
     return `${Math.floor(days / 30)}m atrás`;
 }
 
-export function DashboardRecentProcesses({ processes }: Props) {
+export async function DashboardRecentProcesses() {
+    const processes = await getDashboardRecentProcesses();
+
     return (
         <div className="flex flex-col rounded-xl border border-border bg-card">
             {/* Header */}
@@ -102,10 +93,10 @@ export function DashboardRecentProcesses({ processes }: Props) {
                                     <span
                                         className={cn(
                                             'rounded-md px-2 py-0.5 text-xs font-medium',
-                                            statusStyle[p.status],
+                                            statusStyle[p.status as ProcessStatus],
                                         )}
                                     >
-                                        {statusLabel[p.status]}
+                                        {statusLabel[p.status as ProcessStatus]}
                                     </span>
                                     <span className="text-xs text-muted-foreground">
                                         {timeAgo(p.updatedAt)}

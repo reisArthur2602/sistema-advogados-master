@@ -1,10 +1,13 @@
-import { Bell } from 'lucide-react';
+import { getSession } from '@/actions/get-session';
 import { Button } from '@/components/ui/button';
+import { Bell } from 'lucide-react';
+import { TopbarUserMenu } from './topbar-user-menu';
 
-export function DashboardTopbar() {
+export async function DashboardTopbar() {
+    const session = await getSession();
+
     return (
         <header className="flex h-14 items-center justify-between border-b border-border bg-background px-6">
-            {/* Breadcrumb placeholder — cada page pode customizar via slot futuro */}
             <div />
 
             <div className="flex items-center gap-2">
@@ -12,10 +15,13 @@ export function DashboardTopbar() {
                     <Bell className="size-4" />
                 </Button>
 
-                {/* Avatar placeholder */}
-                <div className="size-8 rounded-full bg-primary/20 flex items-center justify-center text-xs font-semibold text-primary select-none">
-                    U
-                </div>
+                {session && (
+                    <TopbarUserMenu
+                        name={session.user.name}
+                        email={session.user.email}
+                        role={session.user.role}
+                    />
+                )}
             </div>
         </header>
     );

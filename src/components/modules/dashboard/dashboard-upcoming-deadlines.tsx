@@ -1,19 +1,7 @@
 import { CalendarClock, AlertTriangle, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-
-export type UpcomingDeadline = {
-    id: string;
-    title: string;
-    type: 'Fatal' | 'NaoFatal';
-    dueDate: string;
-    processTitle: string;
-    processCode: string;
-};
-
-type Props = {
-    deadlines: UpcomingDeadline[];
-};
+import { getDashboardUpcomingDeadlines } from '@/actions/get-dashboard-upcoming-deadlines';
 
 function daysUntil(iso: string) {
     const diff = new Date(iso).getTime() - Date.now();
@@ -27,7 +15,9 @@ function formatDate(iso: string) {
     });
 }
 
-export function DashboardUpcomingDeadlines({ deadlines }: Props) {
+export async function DashboardUpcomingDeadlines() {
+    const deadlines = await getDashboardUpcomingDeadlines();
+
     return (
         <div className="flex flex-col rounded-xl border border-border bg-card">
             {/* Header */}

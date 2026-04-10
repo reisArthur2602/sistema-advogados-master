@@ -1,8 +1,11 @@
 import { DashboardSidebar } from '@/components/layouts/dashboard/sidebar';
 import { DashboardTopbar } from '@/components/layouts/dashboard/topbar';
+import { requireSession } from '@/helpers/require-auth';
 import { type ReactNode } from 'react';
 
-export default function DashboardLayout({ children }: { children: ReactNode }) {
+const DashboardLayout = async ({ children }: { children: ReactNode }) => {
+    await requireSession();
+
     return (
         <div className="flex h-screen overflow-hidden">
             <DashboardSidebar />
@@ -16,4 +19,6 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             </div>
         </div>
     );
-}
+};
+
+export default DashboardLayout;

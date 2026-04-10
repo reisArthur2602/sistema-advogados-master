@@ -1,22 +1,12 @@
 import { ClipboardList, ArrowRight, Circle, AlertCircle, Flame } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { getDashboardPendingTasks } from '@/actions/get-dashboard-pending-tasks';
 
-export type PendingTask = {
-    id: string;
-    title: string;
-    priority: 'Baixa' | 'Media' | 'Alta' | 'Urgente';
-    dueDate?: string | null;
-    assigneeName?: string | null;
-    processTitle?: string | null;
-};
-
-type Props = {
-    tasks: PendingTask[];
-};
+type TaskPriority = 'Baixa' | 'Media' | 'Alta' | 'Urgente';
 
 const priorityConfig: Record<
-    PendingTask['priority'],
+    TaskPriority,
     { label: string; className: string; icon: React.ElementType }
 > = {
     Baixa: {
@@ -57,7 +47,9 @@ function isOverdue(iso: string) {
     return new Date(iso).getTime() < Date.now();
 }
 
-export function DashboardPendingTasks({ tasks }: Props) {
+export async function DashboardPendingTasks() {
+    const tasks = await getDashboardPendingTasks();
+
     return (
         <div className="flex flex-col rounded-xl border border-border bg-card">
             {/* Header */}
@@ -88,7 +80,7 @@ export function DashboardPendingTasks({ tasks }: Props) {
             ) : (
                 <ul className="divide-y divide-border">
                     {tasks.map((t) => {
-                        const cfg = priorityConfig[t.priority];
+                        const cfg = priorityConfig[t.priority as TaskPriority];
                         const PriorityIcon = cfg.icon;
                         const overdue = t.dueDate ? isOverdue(t.dueDate) : false;
                         const soon = t.dueDate ? isDueSoon(t.dueDate) : false;
@@ -109,12 +101,7 @@ export function DashboardPendingTasks({ tasks }: Props) {
                                         {t.title}
                                     </p>
                                     <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                                        <span
-                                            className={cn(
-                                                'font-medium',
-                                                cfg.className,
-                                            )}
-                                        >
+                                        <span className={cn('font-medium', cfg.className)}>
                                             {cfg.label}
                                         </span>
                                         {t.processTitle && (

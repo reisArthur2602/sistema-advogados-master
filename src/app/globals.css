@@ -136,4 +136,8 @@
     body {
         @apply bg-background text-foreground min-h-dvh flex flex-col font-sans antialiased;
     }
+
+    *::-webkit-scrollbar {
+        display: none;
+    }
 }

@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { FolderOpen, CalendarClock, TrendingUp, ClipboardList } from 'lucide-react';
+import { getDashboardKpis } from '@/actions/get-dashboard-kpis';
 
 type KpiCard = {
     label: string;
@@ -7,26 +8,15 @@ type KpiCard = {
     description: string;
     icon: React.ElementType;
     iconClassName?: string;
-    trend?: { value: string; positive: boolean };
-};
-
-type Props = {
-    processosAtivos: number;
-    prazosVencendo: number;
-    receitaMes: number;
-    tarefasPendentes: number;
 };
 
 function formatCurrency(value: number) {
     return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
-export function DashboardKpiCards({
-    processosAtivos,
-    prazosVencendo,
-    receitaMes,
-    tarefasPendentes,
-}: Props) {
+export async function DashboardKpiCards() {
+    const { processosAtivos, prazosVencendo, receitaMes, tarefasPendentes } = await getDashboardKpis();
+
     const cards: KpiCard[] = [
         {
             label: 'Processos ativos',

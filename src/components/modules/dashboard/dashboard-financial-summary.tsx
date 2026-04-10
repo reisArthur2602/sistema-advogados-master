@@ -1,22 +1,14 @@
 import { TrendingUp, TrendingDown, Wallet, AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-export type FinancialSummary = {
-    receitaMes: number;
-    honorariosPendentes: number;
-    despesasMes: number;
-    inadimplentes: number;
-};
-
-type Props = {
-    data: FinancialSummary;
-};
+import { getDashboardFinancial } from '@/actions/get-dashboard-financial';
 
 function formatCurrency(value: number) {
     return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
-export function DashboardFinancialSummary({ data }: Props) {
+export async function DashboardFinancialSummary() {
+    const data = await getDashboardFinancial();
+
     const rows = [
         {
             label: 'Honorários recebidos',

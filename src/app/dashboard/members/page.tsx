@@ -1,55 +1,7 @@
+import { getMembers } from '@/actions/get-members';
 import { MembersStatsCards } from '@/components/modules/members/members-stats-cards';
 import { MembersTable, type Member } from '@/components/modules/members/members-table';
-import { MembersInviteButton } from '@/components/modules/members/members-invite-button';
-
-// Dados mock — substituir por query Prisma quando o banco estiver disponível
-const MOCK_MEMBERS: Member[] = [
-    {
-        id: 'cld001',
-        name: 'Rodrigo Mendes',
-        email: 'rodrigo@jurisgest.com.br',
-        role: 'Socio',
-        oabNumber: 'SP 123.456',
-        isActive: true,
-        createdAt: '2023-03-10T00:00:00Z',
-    },
-    {
-        id: 'cld002',
-        name: 'Fernanda Costa',
-        email: 'fernanda@jurisgest.com.br',
-        role: 'Advogado',
-        oabNumber: 'SP 654.321',
-        isActive: true,
-        createdAt: '2023-06-15T00:00:00Z',
-    },
-    {
-        id: 'cld003',
-        name: 'Lucas Almeida',
-        email: 'lucas@jurisgest.com.br',
-        role: 'Estagiario',
-        oabNumber: null,
-        isActive: true,
-        createdAt: '2024-01-20T00:00:00Z',
-    },
-    {
-        id: 'cld004',
-        name: 'Camila Rocha',
-        email: 'camila@jurisgest.com.br',
-        role: 'Administrativo',
-        oabNumber: null,
-        isActive: true,
-        createdAt: '2024-03-05T00:00:00Z',
-    },
-    {
-        id: 'cld005',
-        name: 'Bruno Teixeira',
-        email: 'bruno@jurisgest.com.br',
-        role: 'Advogado',
-        oabNumber: 'RJ 789.012',
-        isActive: false,
-        createdAt: '2023-09-01T00:00:00Z',
-    },
-];
+import { MembersCreateForm } from '@/components/modules/members/members-create-form';
 
 function computeStats(members: Member[]) {
     return {
@@ -61,8 +13,12 @@ function computeStats(members: Member[]) {
     };
 }
 
-export default function MembersPage() {
-    const members = MOCK_MEMBERS;
+export default async function MembersPage() {
+    const raw = await getMembers();
+    const members: Member[] = raw.map((m) => ({
+        ...m,
+        createdAt: m.createdAt.toISOString(),
+    }));
     const stats = computeStats(members);
 
     return (
@@ -75,7 +31,7 @@ export default function MembersPage() {
                         Gerencie os usuários e papéis do escritório
                     </p>
                 </div>
-                <MembersInviteButton />
+                <MembersCreateForm />
             </div>
 
             {/* KPIs */}
